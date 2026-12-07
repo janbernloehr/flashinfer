@@ -66,7 +66,7 @@ def _rand_scaled(
     device: torch.device,
 ) -> torch.Tensor:
     """Uniform random values scaled to [-5, 5]; the AutoTuner default."""
-    return (torch.rand(shapes, device=device) * 10 - 5).to(dtype)
+    return torch.rand(shapes, device=device).mul_(10).sub_(5).to(dtype)
 
 
 # ---------------------------------------------------------------------------
